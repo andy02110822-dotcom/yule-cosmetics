@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Panel de administración · YULE</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A1A49'/%3E%3Cpath d='M32 12c-5 7-8 14-8 19 0 3 3 5 8 5s8-2 8-5c0-5-3-12-8-19z' fill='none' stroke='%23F1E1E3' stroke-width='2.4'/%3E%3Cpath d='M32 36v18' stroke='%23F1E1E3' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/logo-yule.png">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="admin-body">
@@ -35,15 +35,7 @@
   <section id="adminLoginView" class="admin-login-wrapper">
     <div class="admin-login-card">
       <div class="brand" style="justify-content:center;margin-bottom:22px;">
-        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 8C27 15 24 22 24 28C24 31 27 33 32 33C37 33 40 31 40 28C40 22 37 15 32 8Z" stroke="#5B2C6F" stroke-width="1.6"/>
-          <path d="M32 14C22 18 16 25 18 32C20 35 26 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
-          <path d="M32 14C42 18 48 25 46 32C44 35 38 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
-          <path d="M22 34C27 39 30 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M42 34C37 39 34 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">YULE</span>
+        <img class="brand-logo" src="assets/logo-yule.png" alt="YULE Cosméticos">
           <span class="brand-sub">PANEL</span>
         </span>
       </div>
@@ -71,12 +63,7 @@
   <div id="adminDashboardView" hidden>
     <header class="admin-header">
       <div class="header-inner">
-        <div class="brand">
-          <span class="brand-text">
-            <span class="brand-name">YULE</span>
-            <span class="brand-sub">GESTIÓN DE CATÁLOGO</span>
-          </span>
-        </div>
+        <div class="brand"><img class="brand-logo" src="assets/logo-yule.png" alt="YULE Cosméticos"></div>
         <div class="admin-actions">
           <a href="index.html?preview=1" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Vista previa</a>
           <button class="btn btn-primary btn-sm" id="logoutBtn">Cerrar sesión</button>
@@ -210,3 +197,4 @@
   <script src="js/admin.js"></script>
 </body>
 </html>
+

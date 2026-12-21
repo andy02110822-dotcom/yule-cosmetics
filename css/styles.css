@@ -634,3 +634,10 @@ h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Logo de marca */
+.brand-logo { display: block; width: 58px; height: 68px; object-fit: contain; }
+.admin-login-card .brand-logo { width: 150px; height: 166px; }
+.admin-header .brand-logo { width: 54px; height: 64px; }
+.footer-logo { display: block; width: 156px; height: 174px; object-fit: contain; margin-bottom: 8px; }
+

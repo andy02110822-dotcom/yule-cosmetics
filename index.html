@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YULE Cosméticos · Alta cosmética botánica</title>
+  <meta name="description" content="Maquillaje y cuidado de la piel con extractos botánicos, en tonos ciruela y fórmulas minimalistas. Envíos a toda Colombia.">
+  <meta name="theme-color" content="#3A1A49">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A1A49'/%3E%3Cpath d='M32 12c-5 7-8 14-8 19 0 3 3 5 8 5s8-2 8-5c0-5-3-12-8-19z' fill='none' stroke='%23F1E1E3' stroke-width='2.4'/%3E%3Cpath d='M32 36v18' stroke='%23F1E1E3' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Degradados compartidos por todas las ilustraciones -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".24"/>
+        <stop offset=".26" stop-color="#fff" stop-opacity=".30"/>
+        <stop offset=".52" stop-color="#fff" stop-opacity=".03"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+      </linearGradient>
+      <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#8F6A3F"/>
+        <stop offset=".38" stop-color="#E6CB9C"/>
+        <stop offset=".7" stop-color="#B58B5A"/>
+        <stop offset="1" stop-color="#7C5A33"/>
+      </linearGradient>
+      <radialGradient id="ground" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#2A1235" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#2A1235" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <div class="preview-banner" id="previewBanner" hidden>
+    Vista previa de tu borrador, aún sin publicar.
+    <a href="admin.html">Volver al panel</a>
+  </div>
+
+  <!-- Barra de anuncio -->
+  <div class="announcement-bar">
+    Envío cortesía desde <span data-fill="freeShip">$ 150.000</span>
+    <span class="dot" aria-hidden="true">·</span>
+    Primera compra: código <strong>YULE15</strong>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="YULE Cosméticos, ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 8C27 15 24 22 24 28C24 31 27 33 32 33C37 33 40 31 40 28C40 22 37 15 32 8Z" stroke="#5B2C6F" stroke-width="1.6"/>
+          <path d="M32 14C22 18 16 25 18 32C20 35 26 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
+          <path d="M32 14C42 18 48 25 46 32C44 35 38 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
+          <path d="M22 34C27 39 30 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M42 34C37 39 34 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M29 45C23 44 17 46 13 50C18 51 24 49 29 45Z" stroke="#5B2C6F" stroke-width="1.4" fill="rgba(91,44,111,0.12)"/>
+          <path d="M35 45C41 44 47 46 51 50C46 51 40 49 35 45Z" stroke="#5B2C6F" stroke-width="1.4" fill="rgba(91,44,111,0.12)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">YULE</span>
+          <span class="brand-sub">COSMÉTICOS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Principal">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Inicio</a>
+        <a href="#catalogo" class="nav-link" data-nav="catalogo">Catálogo</a>
+        <a href="#rutinas" class="nav-link" data-nav="rutinas">Diagnóstico</a>
+        <a href="#nosotros" class="nav-link" data-nav="nosotros">Nosotros</a>
+        <a href="#promociones" class="nav-link" data-nav="promociones">Beneficios</a>
+        <a href="#contacto" class="nav-link" data-nav="contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="bag-btn" id="openCartBtn" aria-label="Abrir bolsa de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 8h12l1.2 12H4.8L6 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- 1. INICIO -->
+    <section id="view-inicio" class="view-section active">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Colección Botánica 2026</p>
+          <h1>El silencio del <em>cuidado consciente.</em></h1>
+          <p class="hero-lead">
+            Fórmulas minimalistas en tonos ciruela, activos clínicos y extractos botánicos pensados para una piel equilibrada y luminosa.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-nav="catalogo">Explorar catálogo</button>
+            <button class="btn btn-outline" data-nav="rutinas">Diagnóstico de piel</button>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>2–4 días</strong><span>envío a ciudades principales</span></li>
+            <li><strong>Lotes pequeños</strong><span>frescura y trazabilidad</span></li>
+            <li><strong><span data-fill="count">8</span> productos</strong><span>para rostro, labios, ojos y cuidado</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch" id="heroArt"></div>
+          <p class="hero-badge">Formulación limpia · Libre de crueldad · Hecho en Colombia</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="trust-strip">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+            <div><strong>Envío cortesía</strong><span>desde <span data-fill="freeShip">$ 150.000</span></span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 9-5 15-13 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+            <div><strong>Extractos botánicos</strong><span>en cada fórmula</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            <div><strong>Pedido por WhatsApp</strong><span>te acompañamos en la compra</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+            <div><strong>15% en tu primera compra</strong><span>código YULE15</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-block container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Compra por categoría</p>
+            <h2>Encuentra tu ritual</h2>
+          </div>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+
+      <div class="section-block container tight-top">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selección editorial</p>
+            <h2>Favoritos de la casa</h2>
+          </div>
+          <button class="link-btn" data-nav="catalogo">Ver todo el catálogo</button>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+
+      <div class="container">
+        <div class="diag-band">
+          <div>
+            <p class="eyebrow eyebrow-light">Asesoría personalizada</p>
+            <h2>¿No sabes por dónde empezar?</h2>
+            <p>Responde tres preguntas y armamos una combinación de YULE para tu tipo de piel y tu momento del día.</p>
+            <button class="btn btn-light" data-nav="rutinas">Hacer el diagnóstico</button>
+          </div>
+          <ol class="diag-steps" aria-label="Pasos del diagnóstico">
+            <li><span>01</span>Tu tipo de piel</li>
+            <li><span>02</span>Tu objetivo</li>
+            <li><span>03</span>Tu momento del día</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATÁLOGO -->
+    <section id="view-catalogo" class="view-section">
+      <div class="container section-block">
+        <div class="page-title">
+          <p class="eyebrow">Tienda online</p>
+          <h2>Catálogo completo</h2>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="filterTabs" role="group" aria-label="Filtrar por categoría">
+            <button class="filter-btn active" data-category="todos">Todos</button>
+            <button class="filter-btn" data-category="rostro">Rostro</button>
+            <button class="filter-btn" data-category="labios">Labios</button>
+            <button class="filter-btn" data-category="ojos">Ojos</button>
+            <button class="filter-btn" data-category="cuidado">Cuidado</button>
+          </div>
+          <div class="toolbar-tools">
+            <label class="search-box">
+              <span class="sr-only">Buscar producto</span>
+              <input type="search" id="searchInput" placeholder="Buscar producto" autocomplete="off">
+            </label>
+            <label class="sort-box">
+              <span class="sr-only">Ordenar por</span>
+              <select id="sortSelect">
+                <option value="destacados">Destacados</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="nombre">Nombre A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="product-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. DIAGNÓSTICO -->
+    <section id="view-rutinas" class="view-section">
+      <div class="container section-block">
+        <div class="page-title center">
+          <p class="eyebrow">Asesoría personalizada</p>
+          <h2>Diagnóstico de rutina</h2>
+          <p class="section-desc">Responde tres breves preguntas y te recomendaremos la combinación ideal de YULE.</p>
+        </div>
+        <div class="quiz-card" id="quizContainer" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. NOSOTROS -->
+    <section id="view-nosotros" class="view-section">
+      <div class="container section-block">
+        <div class="split-editorial">
+          <div>
+            <p class="eyebrow">Nuestra filosofía</p>
+            <h2>Sobriedad, origen botánico y respeto por la piel.</h2>
+            <p class="pull-quote">La belleza cotidiana no necesita exceso.</p>
+            <p>
+              <strong>YULE Cosméticos</strong> parte de una idea simple: pocas fórmulas bien hechas. Cada producto combina pigmentos minerales y extractos de alta pureza, en empaques sobrios pensados para durar.
+            </p>
+            <p>
+              Trabajamos con lotes pequeños para cuidar la frescura, la trazabilidad y un resultado constante, tanto en maquillaje como en cuidado diario.
+            </p>
+          </div>
+          <div class="values-grid">
+            <div class="value-item">
+              <span>01</span>
+              <h4>Fórmulas limpias</h4>
+              <p>Sin parabenos, sin aceites minerales y sin fragancias sintéticas añadidas.</p>
+            </div>
+            <div class="value-item">
+              <span>02</span>
+              <h4>Libre de crueldad</h4>
+              <p>Ninguno de nuestros productos ni ingredientes se prueba en animales, en ninguna etapa.</p>
+            </div>
+            <div class="value-item">
+              <span>03</span>
+              <h4>Diseño consciente</h4>
+              <p>Envases reciclables y una estética minimalista inspirada en el equilibrio entre luz y sombra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BENEFICIOS -->
+    <section id="view-promociones" class="view-section">
+      <div class="container section-block">
+        <div class="page-title center">
+          <p class="eyebrow">Club Yule</p>
+          <h2>Beneficios y códigos vigentes</h2>
+          <p class="section-desc">Un código por pedido. Se aplica en la bolsa antes de finalizar.</p>
+        </div>
+
+        <div class="coupons-grid">
+          <article class="coupon-card">
+            <div class="coupon-main">
+              <p class="eyebrow">Primera compra</p>
+              <h3>15% de descuento</h3>
+              <p>En todo el catálogo y sin monto mínimo durante este mes.</p>
+            </div>
+            <div class="coupon-stub">
+              <button class="copy-code-btn" data-code="YULE15" aria-label="Copiar código YULE15">
+                <span>YULE15</span><small>Copiar</small>
+              </button>
+            </div>
+          </article>
+          <article class="coupon-card">
+            <div class="coupon-main">
+              <p class="eyebrow">Pedidos desde <span data-fill="min10">$ 120.000</span></p>
+              <h3>10% de descuento</h3>
+              <p>Pensado para combinar tus básicos de rostro, labios y cuidado nocturno.</p>
+            </div>
+            <div class="coupon-stub">
+              <button class="copy-code-btn" data-code="YULE10" aria-label="Copiar código YULE10">
+                <span>YULE10</span><small>Copiar</small>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-block">
+          <h3>Preguntas frecuentes</h3>
+          <details class="faq-item">
+            <summary>¿Cuál es el tiempo de envío en Colombia?</summary>
+            <p>Los envíos a ciudades principales tardan entre 2 y 4 días hábiles. En compras desde <span data-fill="freeShip">$ 150.000</span> el envío es cortesía de la casa (se calcula sobre el subtotal, antes de descuentos).</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Los productos sirven para piel sensible?</summary>
+            <p>Las fórmulas usan activos suaves. Aun así, cada piel reacciona distinto: revisa la lista de ingredientes y, si tienes alergias, haz primero una prueba en el antebrazo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo aplico un código de descuento?</summary>
+            <p>Copia el código en esta página y pégalo en el campo «Código» de tu bolsa. Si el código tiene un monto mínimo, la bolsa te avisa cuánto falta.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se hace el pedido?</summary>
+            <p>Armas tu bolsa y, al finalizar, se abre WhatsApp con el detalle de tu pedido ya escrito. Nuestro equipo confirma disponibilidad, envío y forma de pago.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO -->
+    <section id="view-contacto" class="view-section">
+      <div class="container section-block">
+        <div class="split-editorial">
+          <div>
+            <p class="eyebrow">Atención personalizada</p>
+            <h2>Escríbenos</h2>
+            <p>Resolvemos dudas sobre tonos, rutinas, pedidos mayoristas y envíos en menos de 24 horas hábiles.</p>
+            <dl class="contact-details">
+              <div><dt>Correo</dt><dd><a href="mailto:hola@yulecosmeticos.com" data-fill="email">hola@yulecosmeticos.com</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/573000000000" target="_blank" rel="noopener" data-fill="whatsapp">+57 300 000 0000</a></dd></div>
+              <div><dt>Horario</dt><dd data-fill="schedule">Lunes a sábado, 9:00 a.m. – 6:00 p.m.</dd></div>
+            </dl>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Nombre completo</label>
+              <input type="text" id="cName" name="name" required autocomplete="name" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Correo electrónico</label>
+              <input type="email" id="cEmail" name="email" required autocomplete="email" placeholder="tu@correo.com">
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Mensaje</label>
+              <textarea id="cMsg" name="message" rows="4" required placeholder="¿En qué podemos ayudarte?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Enviar por WhatsApp</button>
+            <p class="form-note">Se abrirá WhatsApp con tu mensaje ya escrito para que lo envíes.</p>
+            <p class="form-feedback" id="contactFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <p class="footer-brand">YULE</p>
+        <p class="footer-tag">Alta cosmética botánica</p>
+        <p class="footer-copy">Fórmulas minimalistas en tonos ciruela, pensadas para el cuidado diario.</p>
+      </div>
+      <nav class="footer-col" aria-label="Tienda">
+        <p class="footer-title">Tienda</p>
+        <a href="#catalogo" data-nav="catalogo">Catálogo</a>
+        <a href="#rutinas" data-nav="rutinas">Diagnóstico de piel</a>
+        <a href="#promociones" data-nav="promociones">Beneficios y códigos</a>
+      </nav>
+      <nav class="footer-col" aria-label="Marca">
+        <p class="footer-title">Marca</p>
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#nosotros" data-nav="nosotros">Nosotros</a>
+        <a href="#contacto" data-nav="contacto">Contacto</a>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-title">Atención</p>
+        <a href="mailto:hola@yulecosmeticos.com" data-fill="email">hola@yulecosmeticos.com</a>
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener" data-fill="whatsapp">+57 300 000 0000</a>
+        <span data-fill="schedule">Lunes a sábado, 9:00 a.m. – 6:00 p.m.</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 YULE Cosméticos. Todos los derechos reservados.</span>
+      <a href="admin.html" class="footer-admin">Administración</a>
+    </div>
+  </footer>
+
+  <!-- Vista rápida -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="icon-close" id="closeModalBtn" aria-label="Cerrar">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Bolsa de compras -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-header">
+      <h3 id="cartTitle">Tu bolsa</h3>
+      <button class="icon-close" id="closeCartBtn" aria-label="Cerrar bolsa">&times;</button>
+    </div>
+    <div class="cart-shipping" id="shippingBar"></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="coupon-block" id="couponBlock">
+        <div class="coupon-input-row">
+          <label class="sr-only" for="couponInput">Código de descuento</label>
+          <input type="text" id="couponInput" placeholder="Código (ej. YULE15)" autocomplete="off" autocapitalize="characters">
+          <button class="btn btn-outline btn-sm" id="applyCouponBtn">Aplicar</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg" role="status"></p>
+      </div>
+      <div class="cart-totals" id="cartTotals"></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar por WhatsApp</button>
+      <button class="link-btn clear-btn" id="clearCartBtn">Vaciar bolsa</button>
+    </div>
+  </aside>
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

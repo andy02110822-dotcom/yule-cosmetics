@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de administración · YULE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A1A49'/%3E%3Cpath d='M32 12c-5 7-8 14-8 19 0 3 3 5 8 5s8-2 8-5c0-5-3-12-8-19z' fill='none' stroke='%23F1E1E3' stroke-width='2.4'/%3E%3Cpath d='M32 36v18' stroke='%23F1E1E3' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-body">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".24"/>
+        <stop offset=".26" stop-color="#fff" stop-opacity=".30"/>
+        <stop offset=".52" stop-color="#fff" stop-opacity=".03"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+      </linearGradient>
+      <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#8F6A3F"/>
+        <stop offset=".38" stop-color="#E6CB9C"/>
+        <stop offset=".7" stop-color="#B58B5A"/>
+        <stop offset="1" stop-color="#7C5A33"/>
+      </linearGradient>
+      <radialGradient id="ground" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#2A1235" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#2A1235" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- ACCESO -->
+  <section id="adminLoginView" class="admin-login-wrapper">
+    <div class="admin-login-card">
+      <div class="brand" style="justify-content:center;margin-bottom:22px;">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 8C27 15 24 22 24 28C24 31 27 33 32 33C37 33 40 31 40 28C40 22 37 15 32 8Z" stroke="#5B2C6F" stroke-width="1.6"/>
+          <path d="M32 14C22 18 16 25 18 32C20 35 26 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
+          <path d="M32 14C42 18 48 25 46 32C44 35 38 35 32 33" stroke="#5B2C6F" stroke-width="1.5"/>
+          <path d="M22 34C27 39 30 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M42 34C37 39 34 44 32 54" stroke="#111114" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">YULE</span>
+          <span class="brand-sub">PANEL</span>
+        </span>
+      </div>
+
+      <h2>Acceso administrador</h2>
+      <p class="lead">Gestiona productos, precios e imágenes de tu catálogo.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Usuario</label>
+          <input type="text" id="loginUser" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Contraseña</label>
+          <input type="password" id="loginPass" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+        <p class="login-error" id="loginError" role="alert"></p>
+      </form>
+      <a class="back" href="index.html">← Volver a la tienda</a>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <div id="adminDashboardView" hidden>
+    <header class="admin-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-text">
+            <span class="brand-name">YULE</span>
+            <span class="brand-sub">GESTIÓN DE CATÁLOGO</span>
+          </span>
+        </div>
+        <div class="admin-actions">
+          <a href="index.html?preview=1" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Vista previa</a>
+          <button class="btn btn-primary btn-sm" id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+
+      <div class="publish-bar clean" id="publishBar">
+        <p id="publishText"></p>
+        <div class="publish-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="publishBtn">Publicar cambios</button>
+          <button type="button" class="btn btn-outline btn-sm" id="discardBtn">Descartar borrador</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card"><span>Productos</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>Destacados en inicio</span><strong id="statFeatured">0</strong></div>
+        <div class="stat-card"><span>Con foto propia</span><strong id="statImages">0</strong></div>
+      </div>
+
+      <div class="admin-grid">
+        <div>
+          <section class="admin-card">
+            <div class="admin-card-head">
+              <h3 id="formTitle">Nuevo producto</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn" hidden>Cancelar edición</button>
+            </div>
+
+            <form id="productForm" novalidate>
+              <input type="hidden" id="prodId">
+
+              <div class="form-group">
+                <label for="prodName">Nombre del producto</label>
+                <input type="text" id="prodName" required maxlength="80" placeholder="Ej. Gloss Ciruela Satín">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prodCategory">Categoría</label>
+                  <select id="prodCategory" required>
+                    <option value="rostro">Rostro</option>
+                    <option value="labios">Labios</option>
+                    <option value="ojos">Ojos</option>
+                    <option value="cuidado">Cuidado</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="prodPrice">Precio (COP)</label>
+                  <input type="number" id="prodPrice" required min="1" step="1" inputmode="numeric" placeholder="65000">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prodSize">Presentación (opcional)</label>
+                <input type="text" id="prodSize" maxlength="40" placeholder="Ej. 30 ml">
+              </div>
+
+              <div class="form-group">
+                <label for="prodDesc">Descripción</label>
+                <textarea id="prodDesc" rows="3" required maxlength="400" placeholder="Beneficios, textura y acabado"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="prodShades">Tonos (opcional)</label>
+                <textarea id="prodShades" rows="3" placeholder="Un tono por línea&#10;Ciruela #4A1F3D&#10;Mora #6F2D55"></textarea>
+                <span class="field-hint">Escribe el nombre y el color en formato #RRGGBB. Si pones dos o más, el cliente podrá elegir.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="prodImage">Foto del producto (JPG)</label>
+                <input type="file" id="prodImage" accept=".jpg,.jpeg,image/jpeg">
+                <span class="field-hint">Solo JPG o JPEG. Se reduce automáticamente a 1000 px para que la tienda cargue rápido. Si no subes foto, se usa una ilustración de la categoría.</span>
+                <div id="imagePreviewBox" class="img-preview-box" hidden>
+                  <img id="imagePreview" src="" alt="Vista previa de la foto">
+                  <button type="button" id="removeImgBtn" class="btn btn-outline btn-sm">Quitar foto</button>
+                </div>
+              </div>
+
+              <div class="form-group check-row">
+                <input type="checkbox" id="prodFeatured">
+                <label for="prodFeatured">Mostrar en «Favoritos de la casa» (Inicio)</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="saveProdBtn">Guardar en borrador</button>
+              <p class="form-error" id="formError" role="alert"></p>
+            </form>
+          </section>
+
+          <section class="admin-card side-card">
+            <h3>Contraseña</h3>
+            <p>Para cambiarla, escribe la nueva y copia la línea que aparece dentro de <code>js/admin.js</code>.</p>
+            <div class="form-group">
+              <label for="newPass">Nueva contraseña</label>
+              <input type="password" id="newPass" minlength="8" autocomplete="new-password">
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="hashBtn">Generar línea</button>
+            <div class="hash-out" id="hashOut"></div>
+          </section>
+        </div>
+
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <h3>Productos</h3>
+            <div class="row-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Exportar respaldo</button>
+              <label class="btn btn-outline btn-sm" for="importJson" style="cursor:pointer">Importar respaldo</label>
+              <input type="file" id="importJson" accept=".json,application/json" class="sr-only">
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Imagen</th><th>Producto</th><th>Precio</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="adminProductList"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

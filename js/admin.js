@@ -14,7 +14,7 @@
      La contraseña inicial es la que venía en la versión anterior.
      Para cambiarla usa el recuadro «Contraseña» del panel. */
   const ADMIN_USER = "admin";
-  const ADMIN_PASS_HASH = "3d971937c8bb9501d84032119e40af8ad7dda19d0ad59f3ea088d115b5f19a00";
+  const ADMIN_PASS_HASH = "c002c0458f2f14e48605c6e6a40ff8156f7746ed644757f6811cdbc3799f12a7";
 
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) =>
@@ -417,3 +417,4 @@
 
   checkAuth();
 })();
+
